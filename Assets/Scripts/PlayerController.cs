@@ -25,10 +25,10 @@ public class PlayerController : MonoBehaviour {
             float z = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1 : 0)
                     - (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1 : 0);
             if (x != 0f || z != 0f) {
-                Vector3 f = cam.forward;
+                Vector3 f = cam.transform.forward;
                 f.y = 0f;
                 f.Normalize();
-                Vector3 r = cam.right;
+                Vector3 r = cam.transform.right;
                 r.y = 0f;
                 r.Normalize();
                 move = (f * z + r * x).normalized;
