@@ -6,16 +6,16 @@ public static class SceneTransition {
     public static bool Transitioning;
     public static bool PendingFadeIn;
 
-    class Runner : MonoBehaviour { }
+    class TransitionRunner : MonoBehaviour { }
 
-    static Runner runner;
+    static TransitionRunner runner;
 
-    static Runner Runner {
+    static TransitionRunner Runner {
         get {
             if (runner == null) {
                 var go = new GameObject("SceneTransitionRunner");
                 Object.DontDestroyOnLoad(go);
-                runner = go.AddComponent<Runner>();
+                runner = go.AddComponent<TransitionRunner>();
             }
             return runner;
         }
