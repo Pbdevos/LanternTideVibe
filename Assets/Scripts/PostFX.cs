@@ -3,9 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(Camera))]
 public class PostFX : MonoBehaviour {
     public Material fxMaterial;
-    public float bloomThreshold = 1f;
-    public float bloomIntensity = 0.75f;
-    public float exposure = 1.15f;
+    public float bloomThreshold = 1.1f;
+    public float bloomIntensity = 0.55f;
+    public float exposure = 1f;
 
     void OnRenderImage(RenderTexture source, RenderTexture destination) {
         if (fxMaterial == null) {

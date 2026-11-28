@@ -18,6 +18,7 @@ explore its dollhouse-style interior.
 | WASD / Arrow keys | Move (camera-relative, isometric) |
 | E | Talk to NPC / enter house / leave house |
 | Esc / Enter / Space | Close dialogue |
+| Mouse wheel | Zoom camera in / out |
 | Click dialogue buttons | Choose a dialogue option |
 
 ## What's in the game

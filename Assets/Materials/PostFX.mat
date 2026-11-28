@@ -28,8 +28,8 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-    - _Threshold: 1
-    - _BloomIntensity: 0.75
-    - _Exposure: 1.15
+    - _Threshold: 1.1
+    - _BloomIntensity: 0.55
+    - _Exposure: 1
     m_Colors: []
   m_BuildTextureStacks: []

@@ -1,9 +1,9 @@
 Shader "Skybox/GradientSun" {
     Properties {
-        _TopColor ("Top Color", Color) = (0.23, 0.42, 0.82, 1)
-        _HorizonColor ("Horizon Color", Color) = (1.0, 0.72, 0.48, 1)
-        _GroundColor ("Ground Color", Color) = (0.32, 0.27, 0.36, 1)
-        _SunColor ("Sun Color", Color) = (1.0, 0.9, 0.72, 1)
+        _TopColor ("Top Color", Color) = (0.13, 0.26, 0.56, 1)
+        _HorizonColor ("Horizon Color", Color) = (1.0, 0.55, 0.34, 1)
+        _GroundColor ("Ground Color", Color) = (0.2, 0.16, 0.25, 1)
+        _SunColor ("Sun Color", Color) = (1.0, 0.8, 0.58, 1)
         _SunDir ("Sun Direction", Vector) = (0.32, 0.77, -0.56, 0)
         _SunSize ("Sun Size", Float) = 0.02
     }

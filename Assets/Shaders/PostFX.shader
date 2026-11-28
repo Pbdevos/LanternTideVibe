@@ -2,9 +2,9 @@ Shader "Hidden/Game/PostFX" {
     Properties {
         _MainTex ("Base", 2D) = "black" {}
         _BloomTex ("Bloom", 2D) = "black" {}
-        _Threshold ("Threshold", Float) = 1
-        _BloomIntensity ("Bloom Intensity", Float) = 0.75
-        _Exposure ("Exposure", Float) = 1.15
+        _Threshold ("Threshold", Float) = 1.1
+        _BloomIntensity ("Bloom Intensity", Float) = 0.55
+        _Exposure ("Exposure", Float) = 1
     }
     SubShader {
         Cull Off ZWrite Off ZTest Always

@@ -17,6 +17,7 @@ public class InteriorBuilder : MonoBehaviour {
         int id = GameState.CurrentHouseId;
         if (id < 0 || id >= WallColors.Length) id = 0;
         room = Kit.Empty("Room", transform, Vector3.zero).transform;
+        room.localScale = Vector3.one * 1.15f;
         var wallMat = Palette.Tint(Palette.Plaster, WallColors[id]);
         var rugMat = Palette.Mat(RugColors[id]);
 
@@ -210,7 +211,9 @@ public class InteriorBuilder : MonoBehaviour {
         var cam = Camera.main;
         var rig = cam.gameObject.AddComponent<CameraRig>();
         rig.target = player.transform;
-        rig.offset = new Vector3(-8f, 10.5f, -8f);
-        rig.orthoSize = 7.5f;
+        rig.offset = new Vector3(-5.5f, 7.5f, -5.5f);
+        rig.orthoSize = 4.8f;
+        rig.minZoom = 3.5f;
+        rig.maxZoom = 8f;
     }
 }

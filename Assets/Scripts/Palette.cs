@@ -71,9 +71,9 @@ public static class Palette {
         PaperWhite = Mat(new Color(0.95f, 0.93f, 0.88f));
         MetalDark = Mat(new Color(0.2f, 0.2f, 0.24f), 0.2f, 0.6f);
         Terracotta = Mat(new Color(0.75f, 0.42f, 0.3f));
-        LanternPaper = Emissive(new Color(1f, 0.55f, 0.2f), 4f);
-        WindowGlow = Emissive(new Color(1f, 0.78f, 0.45f), 2.2f);
-        Fire = Emissive(new Color(1f, 0.4f, 0.08f), 6f);
+        LanternPaper = Emissive(new Color(1f, 0.55f, 0.2f), 6f);
+        WindowGlow = Emissive(new Color(1f, 0.78f, 0.45f), 3.5f);
+        Fire = Emissive(new Color(1f, 0.4f, 0.08f), 8f);
         Cloud = new Material(Shader.Find("Unlit/Color"));
         Cloud.color = new Color(0.96f, 0.98f, 1f);
         Water = new Material(Shader.Find("Unlit/Transparent"));

@@ -14,10 +14,10 @@ public class LanternPickup : MonoBehaviour {
     void Update() {
         t += Time.deltaTime;
         Vector3 p = transform.position;
-        p.y = baseY + Mathf.Sin(t * 2f) * 0.15f;
+        p.y = baseY + Mathf.Sin(t * 2f) * 0.25f;
         transform.position = p;
         transform.Rotate(0f, 60f * Time.deltaTime, 0f);
-        if (player != null && Vector3.Distance(transform.position, player.transform.position) < 1.0f) {
+        if (player != null && Vector3.Distance(transform.position, player.transform.position) < 1.6f) {
             Collect();
         }
     }
