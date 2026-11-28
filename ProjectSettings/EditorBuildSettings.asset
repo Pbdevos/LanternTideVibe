@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1041 &104100000
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Island.unity
+    guid: 92c9bd899015461ca25bcbdf8b561494
+  - enabled: 1
+    path: Assets/Scenes/HouseInterior.unity
+    guid: ca7e14a604c94b44a2de0ee1089da4a3
+  m_configObjects: {}

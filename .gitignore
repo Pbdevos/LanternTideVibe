@@ -1,0 +1,16 @@
+# Unity gitignore
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+*.pidb
+*.unityproj
+*.sln
+*.csproj
+*.userprefs
+sysinfo.txt
+*.tmp
