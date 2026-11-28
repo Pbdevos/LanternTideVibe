@@ -46,15 +46,25 @@ explore its dollhouse-style interior.
 ```
 LanternIsle/
   Assets/
-    Scenes/       Island.unity, HouseInterior.unity
-    Scripts/      Bootstrap, WorldBuilder, InteriorBuilder, PlayerController,
-                  CameraRig, Interactable/NPC/Dialogue/UI, LanternPickup, ...
-    Shaders/      GradientSky (skybox), PostFX (bloom/tonemap)
-    Materials/    SkyGradient, PostFX
+    Scenes/            Island.unity, HouseInterior.unity (prefab instances + sun/camera/bootstrap)
+    Resources/Prefabs/ Player, Villager_*, House_* (x5), Lantern, Lamppost, PlazaLamp,
+                       Island, Street, StreetBorder, Plaza, FenceSegment, Tree, Bush,
+                       Flower1-3, Tuft, Cloud, DistantIsland, Waterfall, Spark, Room
+    Scripts/           Bootstrap, WorldBuilder/InteriorBuilder (placers), PlayerController,
+                       CameraRig, Interactable/NPC/Dialogue/UI, LanternPickup, ...
+    Materials/         all materials used by the prefabs (Standard shader)
+    Shaders/           GradientSky (skybox), PostFX (bloom/tonemap)
   Packages/manifest.json
-  ProjectSettings/  ProjectVersion.txt, EditorBuildSettings.asset (both scenes)
+  ProjectSettings/     ProjectVersion.txt, EditorBuildSettings.asset (both scenes)
 ```
 
-The world is built procedurally at runtime by `WorldBuilder` / `InteriorBuilder`
-(see `Kit`, `MeshBuilder`, `Palette`, `CharacterBuilder`), so the two scenes only
-contain the sun, the isometric camera and a `Bootstrap` object.
+**Prefab convention:** every object is its own prefab under
+`Assets/Resources/Prefabs/`. The prefab **root holds all logic** (scripts,
+colliders, lights) and a child named **`Visual` holds every visual** (primitive
++ material). Scenes contain the fixed town as prefab instances; `WorldBuilder`
+only scatters nature/lanterns/clouds/fence from prefabs at seeded positions.
+
+The player (`Player.prefab`) is a plain `CapsuleCollider` on the root walking
+on the ground plane (y = 0): movement is camera-relative, blocked by a simple
+`Physics.OverlapSphere` slide check against solid colliders, and clamped to
+the island radius.

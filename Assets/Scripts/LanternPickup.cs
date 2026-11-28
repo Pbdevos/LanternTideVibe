@@ -34,11 +34,10 @@ public class LanternPickup : MonoBehaviour {
     }
 
     void Burst() {
+        var sparkPrefab = Prefabs.Load("Spark");
+        if (sparkPrefab == null) return;
         for (int i = 0; i < 8; i++) {
-            var spark = Kit.Prim(PrimitiveType.Sphere, "Spark", null,
-                transform.position + Random.insideUnitSphere * 0.2f,
-                Vector3.one * 0.18f, Palette.LanternPaper, collider: false, shadows: false);
-            spark.AddComponent<Burst>();
+            Instantiate(sparkPrefab, transform.position + Random.insideUnitSphere * 0.2f, Quaternion.identity);
         }
     }
 }

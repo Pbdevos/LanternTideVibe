@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 
 public class Bootstrap : MonoBehaviour {
     void Awake() {
-        Palette.Init();
         AudioFX.Init();
         QualitySettings.pixelLightCount = 8;
         QualitySettings.shadows = ShadowQuality.All;

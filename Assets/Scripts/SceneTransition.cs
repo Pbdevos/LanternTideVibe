@@ -45,11 +45,8 @@ public static class SceneTransition {
         var player = Object.FindObjectOfType<PlayerController>();
         if (player != null) {
             Vector3 spawn = scene == "Island" ? GameState.IslandSpawn : GameState.InteriorSpawn;
-            var cc = player.GetComponent<CharacterController>();
-            cc.enabled = false;
             player.transform.position = spawn;
             player.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-            cc.enabled = true;
         }
         var rig = Object.FindObjectOfType<CameraRig>();
         if (rig != null) rig.Snap();

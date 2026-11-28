@@ -1,20 +1,21 @@
 using UnityEngine;
 
+// Simple ground-plane walker: the root carries a plain CapsuleCollider and all
+// logic; every visual lives under the "Visual" child (see Player.prefab).
 public class PlayerController : MonoBehaviour {
     public float speed = 5.2f;
+    public float groundY = 0f;
+    public float islandRadius = 47f;
 
-    CharacterController cc;
     Transform visual;
     Transform ponytail;
     Camera cam;
     float bob;
-    Interactable current;
 
     void Start() {
-        cc = GetComponent<CharacterController>();
         cam = Camera.main;
         visual = transform.Find("Visual");
-        ponytail = transform.Find("Visual/Ponytail");
+        ponytail = visual != null ? visual.Find("Ponytail") : null;
     }
 
     void Update() {
@@ -36,9 +37,27 @@ public class PlayerController : MonoBehaviour {
         }
 
         if (move != Vector3.zero) {
-            cc.Move(move * speed * Time.deltaTime);
-            float target = Mathf.Atan2(move.x, move.z) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, target, 0f),
+            Vector3 pos = transform.position;
+            Vector3 target = pos + move * speed * Time.deltaTime;
+            target.y = groundY;
+            if (!Blocked(target)) {
+                pos = target;
+            } else {
+                var tx = new Vector3(target.x, groundY, pos.z);
+                var tz = new Vector3(pos.x, groundY, target.z);
+                if (!Blocked(tx)) pos = tx;
+                else if (!Blocked(tz)) pos = tz;
+            }
+            Vector2 xz = new Vector2(pos.x, pos.z);
+            if (xz.magnitude > islandRadius) {
+                xz = xz.normalized * islandRadius;
+                pos.x = xz.x;
+                pos.z = xz.y;
+            }
+            transform.position = pos;
+
+            float targetAngle = Mathf.Atan2(move.x, move.z) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, targetAngle, 0f),
                 10f * Time.deltaTime);
             bob += Time.deltaTime * 11f;
             if (visual != null) {
@@ -52,14 +71,22 @@ public class PlayerController : MonoBehaviour {
             visual.localPosition = Vector3.Lerp(visual.localPosition, Vector3.zero, 8f * Time.deltaTime);
         }
 
-        cc.Move(Vector3.down * 2f * Time.deltaTime);
-
-        current = Interactable.Nearest(transform.position, 2.6f);
+        var current = Interactable.Nearest(transform.position, 2.6f);
         if (current != null && !DialogueUI.IsOpen && !SceneTransition.Transitioning) {
             UIManager.Instance.ShowPrompt(current.prompt);
             if (Input.GetKeyDown(KeyCode.E)) current.Interact();
         } else {
             UIManager.Instance.HidePrompt();
         }
+    }
+
+    bool Blocked(Vector3 p) {
+        var hits = Physics.OverlapSphere(p + Vector3.up * 0.5f, 0.34f);
+        foreach (var h in hits) {
+            if (h.gameObject == gameObject) continue;
+            if (h.isTrigger) continue;
+            return true;
+        }
+        return false;
     }
 }

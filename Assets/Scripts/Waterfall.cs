@@ -5,7 +5,7 @@ public class Waterfall : MonoBehaviour {
     float t;
 
     void Start() {
-        mat = GetComponent<Renderer>().sharedMaterial;
+        mat = GetComponent<Renderer>().material;
         var tex = new Texture2D(64, 64, TextureFormat.RGBA32, false);
         tex.wrapMode = TextureWrapMode.Repeat;
         for (int x = 0; x < 64; x++) {
